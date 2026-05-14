@@ -1,4 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
+import { NumericGroupedInput } from '@/components/NumericGroupedInput'
+import { PersonAvatar } from '@/components/PersonAvatar'
 import { useStore } from '@/store'
 
 export default function PersonEdit() {
@@ -10,7 +12,7 @@ export default function PersonEdit() {
     return (
       <div>
         <p className="text-gray-600">Person not found</p>
-        <Link to="/" className="text-violet-600 hover:underline text-sm">
+        <Link to="/" className="text-[#906FEE] hover:underline text-sm">
           Back to list
         </Link>
       </div>
@@ -18,31 +20,37 @@ export default function PersonEdit() {
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      <Link to="/" className="text-violet-600 hover:underline text-sm">
+    <div className="flex flex-col gap-4 font-sans">
+      <Link to="/" className="text-[#906FEE] hover:underline text-sm">
         &larr; Back
       </Link>
 
-      <div className="flex items-center gap-3">
-        <img
-          src="/img.png"
-          alt={person.name}
-          className="w-14 h-14 rounded-full border-2 border-violet-500 object-cover"
-        />
-        <div>
-          <label htmlFor="hours-input" className="block text-sm font-bold tracking-wide text-gray-700">
+      {/* Figma: row gap 16px; photo 80px + ring 88px on focus */}
+      <div className="group flex items-center gap-4">
+        <div className="flex h-[88px] w-[88px] shrink-0 items-center justify-center rounded-full border border-transparent transition-colors group-focus-within:border-[#3D06D7]">
+          <PersonAvatar
+            name={person.name}
+            size="xl"
+            className="border-0 bg-[#D9D9D9] font-medium text-[#1E0E4C]"
+          />
+        </div>
+        <div className="flex min-w-0 flex-col gap-3">
+          <label
+            htmlFor="hours-input"
+            className="font-koulen text-[16px] leading-[15px] tracking-[0.02em] text-[#1E0E4C] uppercase transition-colors group-focus-within:text-[#3D06D7]"
+          >
             {person.name.toUpperCase()} IS
           </label>
-          <div className="flex items-center gap-2">
-            <input
+          {/* Figma: input row gap 12px */}
+          <div className="flex items-center gap-3">
+            <NumericGroupedInput
               id="hours-input"
-              type="text"
               value={person.ageInHours}
-              onChange={(e) => updatePersonAge(person.id, Number(e.target.value) || 0)}
-              className="border border-gray-300 rounded px-2 py-1 text-lg outline-none"
-              placeholder="0"
+              onValueChange={(v) => updatePersonAge(person.id, v)}
+              placeholder="7"
+              inputClassName="text-[#1E0E4C] placeholder:text-[#1E0E4C] placeholder:opacity-30"
             />
-            <span className="text-gray-600">hours old</span>
+            <span className="text-[18px] font-normal leading-[22px] text-[#1E0E4C]">hours old</span>
           </div>
         </div>
       </div>
